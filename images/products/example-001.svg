@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#e8efff"/>
+  <g stroke="#eb6025" stroke-width="2" fill="none" opacity="0.5">
+    <rect x="40" y="40" width="320" height="320" rx="16"/>
+    <circle cx="200" cy="200" r="70"/>
+  </g>
+  <text x="200" y="210" font-family="Arial, sans-serif" font-size="20" fill="#1d2433" text-anchor="middle" opacity="0.6">product photo</text>
+</svg>
