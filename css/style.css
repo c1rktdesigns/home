@@ -1,8 +1,3 @@
-/* ============================================================
-   C1rkt Designs — shared stylesheet
-   Used by index.html, designs.html, about.html
-   ============================================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 :root {
@@ -74,7 +69,7 @@ a {
     color: var(--subtext);
 }
 
-/* ---------- Top navigation ---------- */
+/* -- */
 
 #site-header {
     background: var(--background);
@@ -150,7 +145,7 @@ a {
     }
 }
 
-/* ---------- Layout shell ---------- */
+/* -- */
 
 main {
     max-width: 1100px;
@@ -166,7 +161,7 @@ section:first-of-type {
     margin-top: 40px;
 }
 
-/* ---------- Buttons ---------- */
+/* -- */
 
 button, .button {
     display: inline-block;
@@ -202,7 +197,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     opacity: 0.9;
 }
 
-/* ---------- Hero (index page) ---------- */
+/* -- */
 
 .hero {
     position: relative;
@@ -233,7 +228,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     .hero img { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- Category grid (index page) ---------- */
+/* -- */
 
 .category-grid {
     display: grid;
@@ -271,7 +266,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     .category-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- CTA band ---------- */
+/* -- */
 
 .cta-band {
     background: var(--container);
@@ -285,7 +280,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     margin: 0 auto 18px;
 }
 
-/* ---------- Designs page: filters + grid ---------- */
+/* -- */
 
 .filter-bar {
     display: flex;
@@ -386,7 +381,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     color: var(--subtext);
 }
 
-/* ---------- About / contact page ---------- */
+/* -- */
 
 .contact-card {
     background: var(--container);
@@ -406,7 +401,7 @@ button:focus-visible, .button:focus-visible, a:focus-visible {
     margin-top: 6px;
 }
 
-/* ---------- Footer ---------- */
+/* -- */
 
 footer {
     max-width: 1100px;
@@ -417,7 +412,7 @@ footer {
     text-align: center;
 }
 
-/* ---------- Motion ---------- */
+/* -- */
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
