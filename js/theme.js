@@ -1,10 +1,3 @@
-// ============================================================
-// C1rkt Designs — theme toggle (shared across every page)
-// Dispatches a "themechange" event on <html> whenever the theme
-// changes, so page-specific scripts (like the hero image swap
-// on index.html) can react to it.
-// ============================================================
-
 (function () {
     const root = document.documentElement;
     const themeToggle = document.getElementById("theme-toggle");
@@ -36,15 +29,16 @@
     }
 })();
 
-    // Normalize the address bar: if this page was reached via its .html
-    // URL (an old bookmark, browser history, autocomplete, etc.), quietly
-    // rewrite it to the clean URL without reloading the page.
-    (function () {
-        var path = location.pathname;
-        if (/\.html$/.test(path)) {
-            var clean = path.endsWith("/index.html")
-                ? path.slice(0, -("index.html".length))
-                : path.slice(0, -(".html".length));
-            history.replaceState(null, "", clean + location.search + location.hash);
-        }
-    })();
+//
+//    the thing that makes the url not say ".html" 
+//
+
+(function () {
+    var path = location.pathname;
+    if (/\.html$/.test(path)) {
+        var clean = path.endsWith("/index.html")
+            ? path.slice(0, -("index.html".length))
+            : path.slice(0, -(".html".length));
+        history.replaceState(null, "", clean + location.search + location.hash);
+    }
+})();
