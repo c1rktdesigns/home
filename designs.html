@@ -37,15 +37,59 @@
             <div class="design-grid" id="design-grid" aria-live="polite">
                 <p class="subtext">Loading designs…</p>
             </div>
+
+            <style>
+                #design-image-dialog {
+                    max-width: min(98vw, 1600px);
+                    max-height: 98vh;
+                    padding: 0.5rem;
+                    border: 0;
+                    border-radius: 12px;
+                }
+                #design-image-dialog::backdrop { background: rgb(0 0 0 / 80%); }
+                #design-image-dialog img {
+                    display: block;
+                    width: min(96vw, 1600px);
+                    max-height: 88vh;
+                    object-fit: contain;
+                }
+                #design-image-dialog button { display: block; margin: 0 0 0.75rem auto; }
+                #design-grid img { cursor: zoom-in; }
+            </style>
+            <dialog id="design-image-dialog" aria-label="Enlarged design image">
+                <button type="button" id="design-image-close">Close</button>
+                <img id="design-image-large" alt="">
+            </dialog>
         </section>
     </main>
-
     <footer>
         <p style="max-width: 100%;">© C1RKT Designs</p>
-        <p style="max-width: 100%;">Questions? <a href="about">Get in touch</a>.</p>
+        <p style="max-width: 100%;">Questions? <a href="about.html">Get in touch</a>.</p>
     </footer>
 
     <script src="js/theme.js"></script>
     <script src="js/designs.js"></script>
-</body>
+    <script>
+        const designGrid = document.getElementById('design-grid');
+        const imageDialog = document.getElementById('design-image-dialog');
+        const enlargedImage = document.getElementById('design-image-large');
+
+        designGrid.addEventListener('click', (event) => {
+            const image = event.target.closest('img');
+            if (!image || !designGrid.contains(image)) return;
+
+            event.preventDefault();
+            enlargedImage.src = image.currentSrc || image.src;
+            enlargedImage.alt = image.alt;
+            imageDialog.showModal();
+        });
+
+        document.getElementById('design-image-close').addEventListener('click', () => {
+            imageDialog.close();
+        });
+
+        imageDialog.addEventListener('click', (event) => {
+            if (event.target === imageDialog) imageDialog.close();
+        });
+    </script></body>
 </html>
