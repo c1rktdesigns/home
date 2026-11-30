@@ -1,24 +1,3 @@
-// ============================================================
-// C1rkt Designs — designs page grid + category filter
-//
-// How new products get added:
-//   1. Your product-file generator drops an image into /images/products/
-//      and a metadata file into /products/, e.g. products/product-005.json
-//   2. You add that file's name to products/manifest.json
-//   3. This script fetches manifest.json, then fetches every product
-//      file it lists, then renders them as cards.
-//
-// Product JSON shape (see products/example-001.json):
-//   {
-//     "title": "...",
-//     "description": "...",
-//     "price": "18",          // a number-like string, OR
-//     "comingSoon": true,     // use this instead of "price" if not for sale yet
-//     "category": "photography" | "mixed-media" | "misc",
-//     "image": "images/products/your-image.jpg"
-//   }
-// ============================================================
-
 (function () {
     const grid = document.getElementById("design-grid");
     const filterBar = document.getElementById("filter-bar");
@@ -77,7 +56,6 @@
         setActiveChip(filter);
         render(filter);
 
-        // Keep the URL shareable/bookmarkable without reloading the page.
         const url = new URL(window.location);
         if (filter === "all") {
             url.searchParams.delete("category");
