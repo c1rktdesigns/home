@@ -35,3 +35,16 @@
         });
     }
 })();
+
+    // Normalize the address bar: if this page was reached via its .html
+    // URL (an old bookmark, browser history, autocomplete, etc.), quietly
+    // rewrite it to the clean URL without reloading the page.
+    (function () {
+        var path = location.pathname;
+        if (/\.html$/.test(path)) {
+            var clean = path.endsWith("/index.html")
+                ? path.slice(0, -("index.html".length))
+                : path.slice(0, -(".html".length));
+            history.replaceState(null, "", clean + location.search + location.hash);
+        }
+    })();
